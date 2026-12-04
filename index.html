@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador-De-Desculpas</title>
+    <style>
+        body {
+            background-image: url("https://cdn.ibahia.com/img/inline/300000/Baiano-que-estourou-na-web-botando-atestado-fala-s0030664300202310142037.jpg?xid=1412697");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .divbotaocss {
+            display: block;
+            background-color: white;
+            width: 250px;
+            color: rgb(29, 35, 68);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.479);
+            padding-bottom: 40px;
+
+            text-align: center;
+            font-family:'Fredoka', cursive, sans-serif;
+        }
+
+        .divbotaocss button {
+            background-color: rgb(255, 238, 0);
+            width: 215px;
+            height: 50px;
+            border-radius: 10px;
+            border-style: hidden;
+            box-shadow: 0 2.5px 10px rgba(0, 0, 0, 0.301);
+
+            font-size: 25px;
+            font-style: bold;
+            font-family:'Fredoka', cursive, sans-serif;
+            color: rgb(29, 35, 68);
+        }
+
+        .divresultadocss {
+            display: none;
+            background-color: white;
+            width: 250px;
+            color: rgb(29, 35, 68);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.479);
+            padding-bottom: 40px;
+            margin: 35px;
+
+            text-align: center;
+            font-family:'Fredoka', cursive, sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="divbotaocss" id="divbotaojs">
+        <h1><strong>Trabalhar? Jamais!</strong></h1>
+        <h3>Pegue sua desculpa do dia:</h3>
+        <p>(use com moderação rsrsrs)</p>
+        <button type="button" id="buttonplay">Gerar Desculpa</button>
+    </div>
+    <div class="divresultadocss" id="divresultadojs">
+        <span id="tituloResultado"></span>
+        <span id="resultado"></span>
+    </div>
+</body>
+
+<script>
+    const botao_desculpas = document.querySelector("#buttonplay");
+    const div_botao = document.querySelector("#divbotaojs");
+    const div_resultado = document.querySelector("#divresultadojs");
+    const span_resultado = document.querySelector("#resultado");
+    const span_tituloResultado = document.querySelector("#tituloResultado")
+
+    const lista_desculpas = [
+  "fui testar se a chave ainda trancava a porta pelo lado de fora e ela quebrou dentro da fechadura.",
+  "meu cachorro comeu meu crachá e agora estou esperando ele 'devolver' para conseguir passar na catraca.",
+  "deixei a torneira pingando, fui tentar arrumar com um tutorial na internet e agora tenho uma piscina na sala.",
+  "o gato deitou no meu peito e, pela lei universal dos pets, é crime me levantar até ele acordar.",
+  "fui passar café, confundi o pó com achocolatado e tive uma crise existencial tão forte que perdi a hora.",
+  "a máquina de lavar entrou em modo rebelde e está andando pela cozinha; preciso ficar de guarda.",
+  "fiquei preso dentro do próprio guarda-roupa tentando achar uma roupa apresentável.",
+  "meu despertador tocou, eu desliguei no modo automático e sonhei que já estava trabalhando até meio-dia.",
+  "a energia caiu, meu celular descarregou e acordei achando que estávamos em 1850.",
+  "fui matar uma barata voadora, perdi ela de vista e agora sou refém dentro do meu próprio banheiro.",
+  "coloquei o destino no GPS e ele me mandou para uma estrada de terra onde fiz amizade com três cabras.",
+  "o pneu da moto furou bem na frente de uma barraca de pastel e precisei fazer controle de danos emocionais.",
+  "peguei o ônibus errado e só percebi quando vi a placa de 'Bem-vindo ao município vizinho'.",
+  "um pombo me encarou com tanta raiva na esquina que achei mais seguro voltar para casa.",
+  "fui dar partida no veículo, ele fez um barulho de quem vai explodir e eu decidi respeitar a vontade dele de descansar.",
+  "o trânsito estava tão parado que o pessoal abriu um churrasco na faixa da direita e não consegui sair.",
+  "meu capacete caiu no bueiro e estou negociando com as tartarugas ninja para pegar de volta.",
+  "a chuva começou exatamente na hora que eu botei o pé para fora de casa; entendi como um sinal do universo.",
+  "esqueci onde estacionei ontem e passei a manhã fazendo uma caça ao tesouro pelo bairro.",
+  "fui ajudar uma senhora a atravessar a rua e ela me convidou para tomar café e ouvir histórias de 1960.",
+  "acordei com alergia severa à segunda-feira.",
+  "travei a coluna tentando pegar o controle remoto que caiu no chão.",
+  "comi um acarajé suspeito ontem à noite e hoje meu estômago está declarando independência.",
+  "fui bocejar, travei o maxilar e agora só consigo me comunicar por mímica.",
+  "tive uma intoxicação alimentar por comer o resto da comida da geladeira que já estava lá desde o carnaval.",
+  "meu olho esquerdo está tremendo sem parar e tenho medo de piscar para alguém sem querer na reunião.",
+  "acordei com torcicolo de tanto dormir errado e só consigo olhar para o teto.",
+  "fui espirrar e puxei um músculo que eu nem sabia que existia nas costas.",
+  "estou com suspeita de virose daquela que só cura com série no sofá e delivery.",
+  "tomei um remédio para alergia que dizia 'pode causar sonolência' e apaguei por 14 horas seguidas.",
+  "fui abduzido por alienígenas, mas me devolveram porque eu estava reclamando demais dos boletos.",
+  "hoje é o aniversário do meu peixe de estimação e prometi que passaríamos o dia juntos.",
+  "descobri que sou o herdeiro de um príncipe nigeriano e preciso resolver a papelada no banco.",
+  "fui chamado às pressas para ser figurante num filme de ação que está sendo gravado na minha rua.",
+  "um enxame de abelhas resolveu fazer colmeia exatamente na maçaneta do meu portão.",
+  "meu horóscopo disse expressamente para eu não sair de casa nem tomar decisões importantes hoje.",
+  "perdi meu sapato esquerdo e me recuso a ir trabalhar de chinelo num pé e tênis no outro.",
+  "a internet caiu aqui em casa e estou tendo que ir presencialmente até a operadora resolver na base do olhar.",
+  "fui fazer um alongamento matinal e acabei dormindo de novo no tapete da sala.",
+  "o vizinho começou uma obra às 6h da manhã e estou sem condições psicológicas de interagir com humanos.",
+  "hoje meu cérebro simplesmente não carregou o sistema operacional.",
+  "acordei com a bateria social em 1% e esqueci o carregador.",
+  "tive um imprevisto técnico com a gravidade e não consegui levantar da cama.",
+  "fui resolver um problema rápido antes de sair e o problema me resolveu.",
+  "meu anjo da guarda pediu folga hoje e não posso sair desprotegido.",
+  "confundi o dia da semana e achei que hoje era domingo.",
+  "aconteceu uma tragédia capilar e nenhum pente dá jeito nisso hoje.",
+  "fiquei preso numa discussão filosófica comigo mesmo no chuveiro e perdi a hora.",
+  "meu café acabou e eu não sou funcional nem seguro para a sociedade sem cafeína.",
+  "deu tela azul na minha mente assim que o despertador tocou."
+];
+
+    botao_desculpas.addEventListener('click', function () {
+        const indiceAleatorio = Math.floor(Math.random() * lista_desculpas.length);
+        span_tituloResultado.textContent = "Então chefia...";
+        span_resultado.textContent = lista_desculpas[indiceAleatorio];
+        span_tituloResultado.style.fontWeight = "bold";
+        span_tituloResultado.style.fontSize = "20px";
+        div_botao.style.display = "none";
+        div_resultado.style.display = "block";
+    });
+
+</script>
+</html>
